@@ -1,19 +1,60 @@
+#Aca tenemos configuraciones globales o datos compartidos
 import pytest
 from selenium import webdriver
-from Utils.LoginPage import login
+from page.login_page import LoginPage
+from Utils.data_reader import read_users_csv
+import pathlib
+import pytest_html
 
 @pytest.fixture
 def driver():
     options = webdriver.ChromeOptions()
+    options.add_argument("--headless=new") #Ejecuta sin abrir una ventana 
     options.add_argument("--incognito") # Se abre como incognito para evitar el cache
 
     driver = webdriver.Chrome(options=options)
 
-    yield driver
+    yield driver #Hacer una pausa, con lo que tiene antes y despues
 
     driver.quit()
 
 @pytest.fixture
-def login_in_driver(driver):
-    login(driver)
-    return driver
+def driver_logged(driver):
+    login_page = LoginPage(driver)
+
+    user = read_users_csv()[0]
+    
+    login_page.login(user["username"], user["password"])
+
+    return driver 
+
+@pytest.hookimpl(tryfirst=True,hookwrapper=True)
+
+def pytest_runtest_makereport(item,call):
+    outcome = yield 
+
+    report = outcome.get_result()
+
+    #when =setup, call o teardown
+    if report.when == "call" and report.failed: 
+        driver = item.funcargs.get("driver")
+
+        if driver: 
+            target = pathlib.Path("reports/screenshots")
+            target.mkdir(parents=True,exist_ok=True)
+
+            file_name = target / f"{item.name}.png"
+
+            driver.save_screenshot(str(file_name))
+
+            if hasattr(report, "extra"):
+                report.extra.append({
+                    "name": "screenshot",
+                    "format": "image",
+                    "content": str(file_name)
+                })
+                
+            extras = getattr(report, "extras",[])
+            extras.append(pytest_html.extras.png(str(file_name)))
+            
+            report.extras = extras

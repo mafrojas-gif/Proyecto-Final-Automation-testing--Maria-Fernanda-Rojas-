@@ -1,12 +1,26 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
+from page.login_page import LoginPage 
+from Utils.logger import logger
+import pytest
 
-def test_login_validation(login_in_driver):
-    try:
-        driver = login_in_driver
-        assert "/inventory.html" in driver.current_url, "Error: No fue redirigido a la página de inventario"
+@pytest.mark.smoke
+# Prueba con Credenciales Correctas
+def test_login_ok(driver):
+    logger.info("Inicializando el driver para el test_login_ok")
+    login_page = LoginPage(driver)
+
+    logger.info("Ingresando los datos de entrada para la prueba")
+    login_page.login("standard_user","secret_sauce")
+
     
-    except Exception as e:
-        print(f"Error en test_login: {e}")
-        raise
+    logger.info("Iniciando sesion....")
+    assert "/inventory.html" in driver.current_url, "No se redirigió al inventario"
+    
+# Prueba con Credenciales InCorrectas
+def test_login_invalid_password(driver):
+    login_page = LoginPage(driver)
+
+    login_page.login("standard_user","123456")
+    
+    #error = login_page.get_error_password_message()
+    error = login_page.get_error_message()
+    assert "Epic sadface: Username and password do not match any user in this service" in error

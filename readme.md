@@ -2,27 +2,60 @@
 
 ## Descripcion 
 
-Proyecto de Automatizacion de pruebas realizado con Python, Selenium WebDriver y Pytest. 
+Proyecto de automatización de pruebas desarrollado con Python, Selenium WebDriver, Pytest y Requests.
 
-El objetivo del proyecto es automatizar distintas pruebas funcionales del sitio web "Saucedemo". 
+El objetivo es validar funcionalidades de la Web SauceDemo mediante pruebas automatizadas de interfaz de usuario (UI) y realizar pruebas de API utilizando Requests, tambien se utiliza el registro de la ejecucion con logging
 
 ## Tecnologias  Usadas
 - Python 
 - Selenium Webdriver
 - Pytest
 - Pytest HTML
-- Git
+- Logging
+- GitHub
 
 # Instalacion
- `Git Clone https: - agregar link del repositorio- `
+Clonar el repositorio:
+`git clone URL_DEL_REPOSITORIO`
 
-## Instalacion de dependencias 
+Ingresar al proyecto:
+`cd nombre-del-proyecto`
 
-`pip install -r requirements.txt`
+Instalar dependencias:
+`pip install -r requirements.txt `
 
-## Funcionamiento de las pruebas
-- Test Login: Consiste en automatizar el Login al sitio web, ingresando las credenciales y validando que el login sea exitoso.
+# Pruebas Implementadas
+## Pruebas UI
+Login
+- Login exitoso con credenciales válidas.
+- Login fallido con credenciales inválidas.
+- Ejecución parametrizada mediante archivo CSV.
 
-- Test Inventory: Verifica el título de la página de inventario, la existencia de productos y la presencia de elementos de interfaz como menú y filtros.
+Inventario
+- Validación del título de la página.
+- Verificación de productos visibles.
+- Validación de elementos de interfaz (menú y filtro).
 
-- Test Cart: Prueba añadir un producto al carrito de compras, verifica el contador y que el producto agregado sea correcto, comparando el nombre del producto. 
+Carrito
+- Agregado de productos utilizando datos obtenidos desde archivo JSON.
+- Validación de nombre y precio de los productos agregados.
+
+Pruebas API
+- Login exitoso.
+- Login sin contraseña.
+- Login sin email.
+- Creación de usuario.
+- Obtención de usuario.
+- Eliminación de usuario.
+
+## Reportes
+
+El proyecto genera reportes HTML con el resultado de la ejecución de las pruebas. Los reportes incluyen: Estado de las pruebas y evidencias de fallos mediante screenshots. 
+
+## Logging
+
+Se implementó logging para registrar los eventos durante la ejecución de las pruebas. Los niveles utilizados son: 
+ - logger.info()
+ - logger.warning()
+ - logger.error()
+ - logger.critical()
